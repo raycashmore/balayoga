@@ -16,12 +16,8 @@ Formatting:
 - `pnpm format:check`
 - `pnpm format:write`
 
-Database (Drizzle ORM):
+Database:
 - `pnpm db:start`
-- `pnpm db:generate`
-- `pnpm db:migrate`
-- `pnpm db:push`
-- `pnpm db:studio`
 
 Payload CMS:
 - `pnpm payload:types`

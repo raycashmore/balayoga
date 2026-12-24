@@ -16,12 +16,12 @@ export const yogaLessons = pgTable('yoga_lessons', {
 	price: decimal('price', { precision: 10, scale: 2 }),
 	createdAt: timestamp('created_at').defaultNow(),
 	updatedAt: timestamp('updated_at').defaultNow(),
-	createdBy: text('created_by').notNull() // Clerk user ID
+	createdBy: text('created_by').notNull()
 });
 
 export const userPurchases = pgTable('user_purchases', {
 	id: serial('id').primaryKey(),
-	userId: text('user_id').notNull(), // Clerk user ID
+	userId: text('user_id').notNull(),
 	lessonId: integer('lesson_id').references(() => yogaLessons.id),
 	purchaseDate: timestamp('purchase_date').defaultNow(),
 	amount: decimal('amount', { precision: 10, scale: 2 }),

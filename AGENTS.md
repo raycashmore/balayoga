@@ -7,7 +7,7 @@ Package manager: `pnpm`
 Non-standard commands:
 - `pnpm check` (lint + typecheck)
 - `pnpm payload:migrate` (Payload migration files)
-- `pnpm db:*` (local Postgres lifecycle)
+- `pnpm db:start` (local Postgres container)
 
 See:
 - [Commands](docs/agents/commands.md)

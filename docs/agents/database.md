@@ -1,10 +1,5 @@
 # Database
 
-Drizzle patterns:
-- Always include `where` on delete/update
-- Use type-safe queries
-
-Schema:
-- Tables defined in `src/server/db/schema.ts`
-- Migrations generated with `pnpm db:generate`
-- Use Drizzle relations for foreign keys
+- Payload owns the schema and migrations. Define fields in `src/payload/collections/`.
+- Create migrations with `pnpm payload:migrate`.
+- `src/server/db/schema.ts` holds legacy tables that no code queries. They stay registered in `src/payload.config.ts` so Payload does not generate a migration that drops them.

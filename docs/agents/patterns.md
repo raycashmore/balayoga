@@ -6,6 +6,3 @@ Server component data fetching:
 
 Payload block rendering:
 - Use `<BlockRenderer layout={page.layout} />`
-
-tRPC client usage:
-- Use `api.<router>.<procedure>.useQuery()`

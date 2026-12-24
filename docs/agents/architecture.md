@@ -4,8 +4,6 @@ Project stack:
 - Next.js 16
 - TypeScript
 - Payload CMS v3
-- tRPC
-- Drizzle ORM
 - PostgreSQL
 
 App router structure:
@@ -20,7 +18,3 @@ Payload structure:
 - `src/payload/globals/`
 - `src/payload/fields/`
 - `src/payload/utils/`
-
-tRPC pattern:
-- Define routers in `createTRPCRouter`
-- Export `AppRouter` type for client usage

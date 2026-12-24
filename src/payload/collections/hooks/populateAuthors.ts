@@ -1,5 +1,10 @@
-import { type User } from '@/payload-types';
+import type { Post, User } from '@/payload-types';
 import type { CollectionAfterReadHook } from 'payload';
+
+type PopulatedAuthor = NonNullable<Post['populatedAuthors']>[number];
+
+// These fields are public through the posts API. The return type rejects any field not declared on `populatedAuthors`.
+const toPopulatedAuthor = ({ id, name, thumbnail }: User): PopulatedAuthor => ({ id: String(id), name, thumbnail });
 
 // The `user` collection has access control locked so that users are not publicly accessible
 // This means that we need to populate the authors manually here to protect user privacy
@@ -22,12 +27,7 @@ export const populateAuthors: CollectionAfterReadHook = async ({ doc, req: { pay
 				}
 
 				if (authorDocs.length > 0) {
-					doc.populatedAuthors = authorDocs.map((authorDoc) => ({
-						id: authorDoc.id,
-						email: authorDoc.email,
-						name: authorDoc.name,
-						thumbnail: authorDoc.thumbnail
-					}));
+					doc.populatedAuthors = authorDocs.map(toPopulatedAuthor);
 				}
 			} catch {
 				// swallow error

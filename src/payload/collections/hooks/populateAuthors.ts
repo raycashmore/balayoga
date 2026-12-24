@@ -24,7 +24,6 @@ export const populateAuthors: CollectionAfterReadHook = async ({ doc, req: { pay
 				if (authorDocs.length > 0) {
 					doc.populatedAuthors = authorDocs.map((authorDoc) => ({
 						id: authorDoc.id,
-						email: authorDoc.email,
 						name: authorDoc.name,
 						thumbnail: authorDoc.thumbnail
 					}));

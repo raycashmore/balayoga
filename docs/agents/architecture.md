@@ -1,7 +1,7 @@
 # Architecture
 
 Project stack:
-- Next.js 15
+- Next.js 16
 - TypeScript
 - Payload CMS v3
 - tRPC

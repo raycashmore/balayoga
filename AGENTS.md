@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Bala Yoga is a Next.js 15 + Payload CMS yoga site.
+Bala Yoga is a Next.js 16 + Payload CMS yoga site.
 
 Package manager: `pnpm`
 

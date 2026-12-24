@@ -8,27 +8,27 @@
   },
   "scripts": {
     "build": "next build",
-    "dev": "next dev",
-    "lint": "eslint .",
+    "dev": "varlock run -- next dev",
+    "lint": "eslint . --max-warnings 0",
     "start": "next start",
     "check": "pnpm lint && pnpm typecheck",
-    "db:start": "./start-database.sh",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio",
+    "db:start": "varlock run -- ./start-database.sh",
+    "db:generate": "varlock run -- drizzle-kit generate",
+    "db:migrate": "varlock run -- drizzle-kit migrate",
+    "db:push": "varlock run -- drizzle-kit push",
+    "db:studio": "varlock run -- drizzle-kit studio",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,js,jsx,mdx}\" --cache",
     "lint:fix": "eslint . --fix",
-    "preview": "next build && next start",
+    "preview": "varlock run -- pnpm build && varlock run -- pnpm start",
     "typecheck": "tsc --noEmit",
-    "payload:types": "payload generate:types",
-    "payload:importmap": "payload generate:importmap",
-    "payload:migrate": "payload migrate:create"
+    "payload:types": "varlock run -- payload generate:types",
+    "payload:importmap": "varlock run -- payload generate:importmap",
+    "payload:migrate": "varlock run -- payload migrate:create"
   },
   "dependencies": {
     "@formspark/use-formspark": "^0.1.42",
-    "@launchdarkly/node-server-sdk": "^9.17.3",
+    "@launchdarkly/node-server-sdk": "^9.18.1",
     "@neondatabase/serverless": "^1.2.2",
     "@next/third-parties": "^16.5.1",
     "@payloadcms/db-vercel-postgres": "^3.96.0",
@@ -66,6 +66,7 @@
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@varlock/1password-plugin": "2.0.7",
     "drizzle-kit": "^0.30.6",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
@@ -74,7 +75,8 @@
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "varlock": "1.26.0"
   },
   "pnpm": {
     "overrides": {

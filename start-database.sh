@@ -9,11 +9,13 @@
 # 3. Open WSL - `wsl`
 # 4. Run this script - `./start-database.sh`
 
-# On Linux and macOS you can run this script directly - `./start-database.sh`
+# Run `pnpm db:start` on Linux and macOS as well.
 
-# import env variables from .env
-set -a
-source .env
+: "${DATABASE_URL:?Set DATABASE_URL to the local Postgres URL before starting the container}"
+case "$DATABASE_URL" in
+  postgres://*@localhost:*/*|postgresql://*@localhost:*/*|postgres://*@127.0.0.1:*/*|postgresql://*@127.0.0.1:*/*) ;;
+  *) echo "db:start requires a localhost Postgres URL with an explicit port." >&2; exit 1 ;;
+esac
 
 DB_PASSWORD=$(echo "$DATABASE_URL" | awk -F':' '{print $3}' | awk -F'@' '{print $1}')
 DB_PORT=$(echo "$DATABASE_URL" | awk -F':' '{print $4}' | awk -F'\/' '{print $1}')

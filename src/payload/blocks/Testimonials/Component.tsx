@@ -6,7 +6,8 @@ import { SectionTitle } from '@/app/_components/section-title';
 import { useSwipeGestures } from '@/app/_hooks/useSwipeGestures';
 import type { TestimonialsBlockProps } from '@/payload-types';
 import { TestimonialCard } from '@/payload/blocks/Testimonials/TestimonialCard';
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
 type Props = {
 	className?: string;

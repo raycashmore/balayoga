@@ -9,6 +9,10 @@ await import('./src/env.js');
 
 /** @type {import("next").NextConfig} */
 const config = {
+	agentRules: false,
+	experimental: {
+		agentUpgrade: false
+	},
 	images: {
 		remotePatterns: [
 			{

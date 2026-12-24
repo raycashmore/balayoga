@@ -15,7 +15,8 @@ export const env = createEnv({
 		SENTRY_ORG: z.string().optional(),
 		SENTRY_PROJECT: z.string().optional(),
 		SENTRY_ENVIRONMENT: z.string().optional(),
-		SENTRY_RELEASE: z.string().optional()
+		SENTRY_RELEASE: z.string().optional(),
+		PREVIEW_SECRET: z.string().min(1)
 	},
 
 	/**
@@ -42,6 +43,7 @@ export const env = createEnv({
 		SENTRY_PROJECT: process.env.SENTRY_PROJECT,
 		SENTRY_ENVIRONMENT: process.env.SENTRY_ENVIRONMENT,
 		SENTRY_RELEASE: process.env.SENTRY_RELEASE,
+		PREVIEW_SECRET: process.env.PREVIEW_SECRET,
 		NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN
 		// NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 	},

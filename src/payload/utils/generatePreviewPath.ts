@@ -23,11 +23,9 @@ export const generatePreviewTargetPath = ({ collection, slug }: Omit<Props, 'req
 };
 
 export const generatePreviewPath = ({ collection, slug }: Props) => {
-	const path = generatePreviewTargetPath({ collection, slug });
 	const encodedParams = new URLSearchParams({
 		slug,
 		collection,
-		path,
 		previewSecret: process.env.PREVIEW_SECRET || ''
 	});
 

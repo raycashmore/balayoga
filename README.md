@@ -39,4 +39,4 @@ pnpm payload:importmap
 pnpm payload:migrate
 ```
 
-The github action will run the migrations on deploy
+Vercel runs pending migrations on every deploy

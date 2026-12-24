@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Bala Yoga is a Next.js 15 + Payload CMS yoga site.
+Bala Yoga is a Next.js 16 + Payload CMS yoga site.
 
 Package manager: `pnpm`
 
 Non-standard commands:
 - `pnpm check` (lint + typecheck)
 - `pnpm payload:migrate` (Payload migration files)
-- `pnpm db:*` (local Postgres lifecycle)
+- `pnpm db:start` (local Postgres container)
 
 See:
 - [Commands](docs/agents/commands.md)

@@ -22,6 +22,7 @@ export const Media: CollectionConfig = {
 		}
 	],
 	upload: {
-		disableLocalStorage: true // handled by Bunny.net
+		disableLocalStorage: true, // handled by Bunny.net
+		mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif', 'video/*'] // no SVG: it can carry scripts
 	}
 };

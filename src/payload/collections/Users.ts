@@ -6,7 +6,12 @@ export const Users: CollectionConfig = {
 		defaultColumns: ['name', 'email'],
 		useAsTitle: 'name'
 	},
-	auth: true,
+	auth: {
+		cookies: {
+			sameSite: 'Lax',
+			secure: Boolean(process.env.VERCEL_ENV) // local development runs over http
+		}
+	},
 	fields: [
 		{
 			name: 'name',

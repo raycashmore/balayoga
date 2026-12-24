@@ -3,6 +3,7 @@ import { Posts } from '@/payload/collections/Posts';
 import { Footer } from '@/payload/globals/footer/config';
 import { Nav } from '@/payload/globals/nav/config';
 import { plugins } from '@/payload/plugins';
+import { trustedOrigins } from '@/payload/utils/trustedOrigins';
 import { userPurchases, videos, yogaLessons } from '@/server/db/schema';
 import { vercelPostgresAdapter } from '@payloadcms/db-vercel-postgres';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
@@ -37,6 +38,8 @@ export default buildConfig({
 		features: ({ defaultFeatures }) => defaultFeatures
 	}),
 	secret: process.env.PAYLOAD_SECRET ?? '',
+	// An empty list accepts any origin, which keeps local development working on any port
+	csrf: process.env.VERCEL_ENV ? trustedOrigins : [],
 	typescript: {
 		outputFile: path.resolve(dirname, 'payload-types.ts')
 	},

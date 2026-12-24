@@ -9,7 +9,6 @@ TypeScript:
 ESLint:
 - Prefix unused vars with `_`
 - Use `T[]` over `Array<T>`
-- Drizzle delete/update must include `where`
 - No misused promises
 
 Prettier:

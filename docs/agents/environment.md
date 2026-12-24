@@ -1,9 +1,8 @@
 # Environment
 
 Env validation:
-- Use `src/env.js` with T3 Env
-- All env vars must be typed
-- Runtime validation on app start
+- `src/env.js` validates variables when the app builds and starts. Add new ones there.
+- `src/payload.config.ts` and everything it imports read `process.env` directly, because migrations load the config with only `DATABASE_URL` and `PAYLOAD_SECRET` set.
 
 ## Local development
 

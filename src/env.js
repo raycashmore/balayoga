@@ -8,14 +8,14 @@ export const env = createEnv({
 	 */
 	server: {
 		DATABASE_URL: z.string().url(),
-		LAUNCHDARKLY_SDK_KEY: z.string().optional(),
 		NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 		SENTRY_DSN: z.string().url().optional(),
 		SENTRY_AUTH_TOKEN: z.string().optional(),
 		SENTRY_ORG: z.string().optional(),
 		SENTRY_PROJECT: z.string().optional(),
 		SENTRY_ENVIRONMENT: z.string().optional(),
-		SENTRY_RELEASE: z.string().optional()
+		SENTRY_RELEASE: z.string().optional(),
+		PREVIEW_SECRET: z.string().min(1)
 	},
 
 	/**
@@ -34,7 +34,6 @@ export const env = createEnv({
 	 */
 	runtimeEnv: {
 		DATABASE_URL: process.env.DATABASE_URL,
-		LAUNCHDARKLY_SDK_KEY: process.env.LAUNCHDARKLY_SDK_KEY,
 		NODE_ENV: process.env.NODE_ENV,
 		SENTRY_DSN: process.env.SENTRY_DSN,
 		SENTRY_AUTH_TOKEN: process.env.SENTRY_AUTH_TOKEN,
@@ -42,6 +41,7 @@ export const env = createEnv({
 		SENTRY_PROJECT: process.env.SENTRY_PROJECT,
 		SENTRY_ENVIRONMENT: process.env.SENTRY_ENVIRONMENT,
 		SENTRY_RELEASE: process.env.SENTRY_RELEASE,
+		PREVIEW_SECRET: process.env.PREVIEW_SECRET,
 		NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN
 		// NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 	},
